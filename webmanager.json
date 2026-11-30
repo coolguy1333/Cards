@@ -21,6 +21,20 @@
     {
       "name": "ALLOWED_EMAILS",
       "description": "Comma-separated Google accounts allowed to sign in. Leave empty to allow anyone with a Google account."
+    },
+    {
+      "name": "ALLOWED_DOMAINS",
+      "description": "Comma-separated email domains allowed to sign in (for example school.org). Works together with ALLOWED_EMAILS. Leave both empty to allow anyone with a Google account."
+    },
+    {
+      "name": "MAX_USER_STORAGE_MB",
+      "description": "Total size of the cards, classes and layouts one user can store, in MB. 0 = no limit.",
+      "default": "10"
+    },
+    {
+      "name": "WRITE_LIMIT_PER_MINUTE",
+      "description": "How many create/edit/delete requests one user can make per minute. 0 = no limit.",
+      "default": "120"
     }
   ]
 }

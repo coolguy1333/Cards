@@ -39,7 +39,22 @@ To test without Google, run `npm run dev`, then click **Dev sign-in**. It's disa
    `http://localhost:3000/auth/google/callback` or `https://cards.yourdomain.com/auth/google/callback`
 4. Put the client ID and secret in `.env`, and set `BASE_URL` to the exact URL people use.
 
-`ALLOWED_EMAILS` (optional) limits sign-in to a comma-separated list of accounts.
+`ALLOWED_EMAILS` (optional) limits sign-in to a comma-separated list of accounts. `ALLOWED_DOMAINS` (optional) also lets in every account in the listed email domains, for example `school.org`. Leave both empty to allow anyone with a Google account.
+
+Sign-in uses the authorization code flow with `state`, PKCE (S256) and an ID-token `nonce`. **Sign out** ends that account's sessions on every device.
+
+## Settings
+| Variable | Default | Purpose |
+|---|---|---|
+| `SESSION_SECRET` | random per start | Signs session cookies. Set it, or everyone is signed out on restart. |
+| `BASE_URL` | `PUBLIC_URL`, then `http://localhost:PORT` | Public address; must match the Google redirect URI. With `https://` the session cookie is `__Host-classcards_session` (Secure); over plain http it stays `classcards_session`. Existing sessions are moved over automatically. |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | – | Google sign-in (disabled without them) |
+| `ALLOWED_EMAILS` | – | Accounts allowed to sign in (comma-separated) |
+| `ALLOWED_DOMAINS` | – | Email domains allowed to sign in (comma-separated) |
+| `MAX_USER_STORAGE_MB` | `10` | Total size of one user's cards, classes and layouts. Over the limit, users can still edit to make things smaller or delete. `0` = no limit. |
+| `WRITE_LIMIT_PER_MINUTE` | `120` | Create/edit/delete requests per user per minute (per address when signed out). `0` = no limit. |
+| `DB_PATH` / `DATA_DIR` | `./data/classcards.db` | SQLite file location |
+| `PORT` / `HOST` | `3000` / `0.0.0.0` | Listen address |
 
 > Google only allows `http://` for `localhost`. For anything else, use HTTPS on a real domain, for example with Caddy, nginx, or a Cloudflare Tunnel in front of the LXC.
 
@@ -78,14 +93,22 @@ sqlite3 /var/lib/classcards/classcards.db ".backup '/root/classcards-$(date +%F)
 | PUT / DELETE | `/api/layouts/:id` | ✔ owner | Edit / delete (blocked while a class uses it) |
 | GET / POST | `/api/classes` | POST ✔ | List / create |
 | PUT / DELETE | `/api/classes/:id` | ✔ owner | Edit / delete (deletes its cards) |
-| GET / POST | `/api/classes/:id/cards` | POST ✔ | Cards in a class / add a card |
+| GET / POST | `/api/classes/:id/cards` | POST ✔ | Cards in a class (paged, see below) / add a card |
 | PUT / DELETE | `/api/cards/:id` | ✔ owner | Edit / delete a card |
-| GET | `/api/export` | ✔ | Your layouts, classes, and cards as JSON |
+| GET | `/api/export` | ✔ | Your layouts, classes, and cards as JSON (streamed) |
+
+`GET /api/classes/:id/cards` returns up to `limit` cards (default 500, max 1000) ordered by id. When there are more, the `X-Next-After` response header holds the value to pass as `?after=` for the next page. Write requests over the rate limit get `429` with `Retry-After`; writes past the storage limit get `413`.
+
+## Tests
+```bash
+npm test     # node --test, uses a throwaway database
+```
 
 ## Files
 ```
 server.js              Express app: Google OAuth, sessions, API
-db.js                  SQLite schema, built-in layouts, APUSH seed
+db.js                  SQLite schema and migrations, built-in layouts, APUSH seed
+test/                  node --test suite
 seed/apush-cards.json  Built-in APUSH cards
 public/                index.html, app.js, style.css
 deploy/                install-lxc.sh, classcards.service

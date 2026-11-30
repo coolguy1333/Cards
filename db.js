@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS users (
   email       TEXT NOT NULL,
   name        TEXT,
   picture     TEXT,
+  session_version INTEGER NOT NULL DEFAULT 0, -- bumped on sign-out to end every session
   created_at  TEXT NOT NULL DEFAULT (datetime('now')),
   last_login  TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -36,6 +37,7 @@ CREATE TABLE IF NOT EXISTS layouts (
 CREATE TABLE IF NOT EXISTS classes (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   owner_id    INTEGER REFERENCES users(id) ON DELETE CASCADE,
+  slug        TEXT,                     -- fixed id, only for built-ins (e.g. 'apush')
   name        TEXT NOT NULL,
   color       TEXT NOT NULL DEFAULT '#2962ff',
   layout_id   INTEGER NOT NULL REFERENCES layouts(id) ON DELETE RESTRICT,
@@ -54,7 +56,14 @@ CREATE TABLE IF NOT EXISTS cards (
 CREATE INDEX IF NOT EXISTS idx_cards_class ON cards(class_id, owner_id);
 CREATE INDEX IF NOT EXISTS idx_classes_owner ON classes(owner_id);
 CREATE INDEX IF NOT EXISTS idx_layouts_owner ON layouts(owner_id);
+CREATE INDEX IF NOT EXISTS idx_cards_owner ON cards(owner_id);
 `);
+
+// Columns added after the first release: older databases get them here.
+const hasColumn = (table, col) => db.prepare(`PRAGMA table_info(${table})`).all().some(c => c.name === col);
+if (!hasColumn('users', 'session_version')) db.exec('ALTER TABLE users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0');
+if (!hasColumn('classes', 'slug')) db.exec('ALTER TABLE classes ADD COLUMN slug TEXT');
+db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_classes_slug ON classes(slug)');
 
 // Field: { key, label, type: text|long|number|date, place: front|sub|meta|back, group?: bool }
 //   front = big title on the front      sub  = small line under the title
@@ -106,10 +115,15 @@ db.transaction(() => {
 
   // Built-in APUSH class + cards. Cards missing from the database are added on every start,
   // so new seed cards reach existing installs; existing cards are never changed.
-  let classId = db.prepare(`SELECT id FROM classes WHERE owner_id IS NULL AND name = 'APUSH'`).get()?.id;
+  // The class is found by its fixed slug, so renaming it never creates a second copy. Installs
+  // from before the slug existed get it on the original built-in row (found by name, once).
+  db.prepare(`UPDATE classes SET slug = 'apush'
+    WHERE id = (SELECT MIN(id) FROM classes WHERE owner_id IS NULL AND name = 'APUSH')
+      AND NOT EXISTS (SELECT 1 FROM classes WHERE slug = 'apush')`).run();
+  let classId = db.prepare(`SELECT id FROM classes WHERE slug = 'apush'`).get()?.id;
   if (!classId) {
     const apushLayout = db.prepare(`SELECT id FROM layouts WHERE slug = 'apush'`).get().id;
-    classId = db.prepare(`INSERT INTO classes (owner_id, name, color, layout_id) VALUES (NULL, 'APUSH', '#2962ff', ?)`)
+    classId = db.prepare(`INSERT INTO classes (owner_id, slug, name, color, layout_id) VALUES (NULL, 'apush', 'APUSH', '#2962ff', ?)`)
       .run(apushLayout).lastInsertRowid;
   }
   const seed = JSON.parse(fs.readFileSync(path.join(__dirname, 'seed', 'apush-cards.json'), 'utf8'));

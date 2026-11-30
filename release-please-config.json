@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "6f11773a80aa96b5bcdf2869fb6968bf66a304de",
+  "include-component-in-tag": false,
+  "include-v-in-tag": true,
+  "packages": {
+    ".": {
+      "release-type": "node",
+      "package-name": "classcards",
+      "changelog-path": "CHANGELOG.md"
+    }
+  }
+}

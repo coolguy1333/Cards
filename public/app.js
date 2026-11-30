@@ -42,6 +42,20 @@ async function api(url, opts = {}) {
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
   return data;
 }
+// GET a paged list: follows the X-Next-After header until every page is loaded.
+async function apiAll(url) {
+  const out = [];
+  let after = '';
+  for (let i = 0; i < 1000; i++) {
+    const res = await fetch(after ? `${url}?after=${encodeURIComponent(after)}` : url, { credentials: 'same-origin' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+    out.push(...data);
+    after = res.headers.get('X-Next-After');
+    if (!after) break;
+  }
+  return out;
+}
 // Two-click confirm for destructive buttons (no browser dialogs).
 function confirmClick(btn, label) {
   if (btn.dataset.armed === '1') { btn.dataset.armed = ''; btn.textContent = btn.dataset.label; return true; }
@@ -148,7 +162,7 @@ async function selectClass(id) {
   $('root').innerHTML = '<div class="no-results">Loading…</div>';
   let loaded = [];
   try {
-    if (cls) loaded = await api(`/api/classes/${cls.id}/cards`);
+    if (cls) loaded = await apiAll(`/api/classes/${cls.id}/cards`);
   } catch (err) {
     if (id === currentClassId) $('root').innerHTML = `<div class="no-results">Couldn’t load cards: ${esc(err.message)}</div>`;
     return;

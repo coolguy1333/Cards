@@ -6,3 +6,5 @@ data
 *.db-*
 legacy
 deploy
+test
+.github

@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.1](https://github.com/coolguy1333/Cards/compare/v2.1.0...v2.1.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** upgrade google-auth-library to clear uuid advisory ([f8231c3](https://github.com/coolguy1333/Cards/commit/f8231c3c2e45598fe8c4790baebdc18f9defa86d))
+* **deps:** upgrade google-auth-library to clear uuid advisory ([d023d5f](https://github.com/coolguy1333/Cards/commit/d023d5f47b5721e308bcd3c12d8806c3a39d0958))
+
 ## [2.1.0](https://github.com/coolguy1333/Cards/compare/v2.0.0...v2.1.0) (2026-11-30)
 
 

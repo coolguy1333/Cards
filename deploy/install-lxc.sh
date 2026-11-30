@@ -5,7 +5,7 @@ APP_DIR=/opt/classcards
 DATA_DIR=/var/lib/classcards
 SRC_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
-if ! command -v node >/dev/null || [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 20 ]; then
+if ! command -v node >/dev/null || [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 22 ]; then
   echo ">> Installing Node.js 22"
   apt-get update && apt-get install -y curl ca-certificates gnupg
   curl -fsSL https://deb.nodesource.com/setup_22.x | bash -

@@ -44,7 +44,7 @@ test('old database: APUSH found by its row, slug added, no duplicates', () => {
   assert.equal(builtins[0].id, 2);
   assert.equal(builtins[0].slug, 'apush');
   assert.equal(db.prepare('SELECT slug FROM classes WHERE id = 1').get().slug, null, "user's class untouched");
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM cards WHERE class_id = 2 AND owner_id IS NULL').get().n, 154);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM cards WHERE class_id = 2 AND owner_id IS NULL').get().n, 219);
   assert.equal(db.prepare('SELECT fields FROM cards WHERE owner_id = 1').get().fields, '{"term":"mine"}');
   assert.equal(db.prepare('SELECT session_version FROM users WHERE id = 1').get().session_version, 0);
 
@@ -53,6 +53,6 @@ test('old database: APUSH found by its row, slug added, no duplicates', () => {
   db.close();
   db = loadDb();
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM classes WHERE owner_id IS NULL').get().n, 1);
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM cards WHERE owner_id IS NULL').get().n, 154);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM cards WHERE owner_id IS NULL').get().n, 219);
   db.close();
 });

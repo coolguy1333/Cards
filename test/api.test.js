@@ -42,15 +42,18 @@ test('cards are paged by id with X-Next-After, response stays an array', async (
   assert.equal((await c.json(`/api/classes/${cls.id}/cards?after=abc`)).body.length, 7);
 });
 
-test('built-in APUSH class is paged too (154 cards)', async () => {
+test('built-in APUSH class is paged too (219 cards)', async () => {
   const c = new Client(t);
   const { body: classes } = await c.json('/api/classes');
   const apush = classes.find(x => x.builtin && x.name === 'APUSH');
   const first = await c.fetch(`/api/classes/${apush.id}/cards?limit=100`);
   assert.equal((await first.json()).length, 100);
   const next = first.headers.get('x-next-after');
-  const { body } = await c.json(`/api/classes/${apush.id}/cards?limit=100&after=${next}`);
-  assert.equal(body.length, 54);
+  const second = await c.fetch(`/api/classes/${apush.id}/cards?limit=100&after=${next}`);
+  assert.equal((await second.json()).length, 100);
+  const last = second.headers.get('x-next-after');
+  const { body } = await c.json(`/api/classes/${apush.id}/cards?limit=100&after=${last}`);
+  assert.equal(body.length, 19);
 });
 
 test('per-user storage cap blocks growth but allows shrinking and deleting', async () => {

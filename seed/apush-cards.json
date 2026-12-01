@@ -1230,5 +1230,525 @@
   "date": "1789–1815",
   "theme": "America in the World",
   "html": "<span class=\"b\">The French Revolution and the Napoleonic Wars</span> <span class=\"r\">set Britain and France at war and divided Americans, with Republicans favoring France and Federalists favoring Britain</span>. <span class=\"p\">American neutrality was challenged by impressment and seizures, which led to the Embargo Act and the War of 1812.</span>"
+ },
+ {
+  "period": 5,
+  "module": 1,
+  "term": "Manifest Destiny",
+  "date": "1845",
+  "theme": "Culture and Society",
+  "html": "<span class=\"b\">Manifest Destiny</span> <span class=\"r\">was the belief, named by journalist John O'Sullivan, that God meant the U.S. to spread across North America</span>. <span class=\"p\">It justified westward expansion and the Mexican War, reopening the fight over slavery in new lands.</span>"
+ },
+ {
+  "period": 5,
+  "module": 1,
+  "term": "Election of 1844 (James K. Polk)",
+  "date": "1844",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Democrat James K. Polk</span> <span class=\"r\">won on an expansionist platform: annex Texas and take all of Oregon (\"Fifty-Four Forty or Fight\")</span>. <span class=\"p\">It showed public support for expansion, leading to Texas annexation and the Mexican War.</span>"
+ },
+ {
+  "period": 5,
+  "module": 1,
+  "term": "Annexation of Texas",
+  "date": "1845",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Texas</span> <span class=\"r\">was annexed in 1845 by a joint resolution of Congress after nearly a decade as an independent republic</span>. <span class=\"p\">It angered Mexico, added a slave state, and set up the Mexican-American War.</span>"
+ },
+ {
+  "period": 5,
+  "module": 1,
+  "term": "Oregon Trail / Oregon Treaty (1846)",
+  "date": "1840s–1846",
+  "theme": "Migration and Settlement",
+  "html": "<span class=\"b\">The Oregon Trail</span> <span class=\"r\">brought thousands of settlers west; the 1846 Oregon Treaty split Oregon with Britain at the 49th parallel</span>. <span class=\"p\">It peacefully gave the U.S. a Pacific Northwest coast.</span>"
+ },
+ {
+  "period": 5,
+  "module": 1,
+  "term": "Mexican-American War",
+  "date": "1846–1848",
+  "theme": "America in the World",
+  "html": "<span class=\"b\">The Mexican-American War</span> <span class=\"r\">began after Polk sent troops into land disputed with Mexico near the Rio Grande; the U.S. won</span>. <span class=\"p\">The U.S. gained huge western lands, reopening the debate over slavery's expansion.</span>"
+ },
+ {
+  "period": 5,
+  "module": 1,
+  "term": "Wilmot Proviso",
+  "date": "1846",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Wilmot Proviso</span> <span class=\"r\">proposed banning slavery in land taken from Mexico; it passed the House but failed in the Senate</span>. <span class=\"p\">It split Congress by section, not party, making slavery's expansion the central issue.</span>"
+ },
+ {
+  "period": 5,
+  "module": 1,
+  "term": "Treaty of Guadalupe Hidalgo",
+  "date": "1848",
+  "theme": "America in the World",
+  "html": "<span class=\"b\">The Treaty of Guadalupe Hidalgo</span> <span class=\"r\">ended the war; for $15 million, Mexico ceded California and the Southwest and accepted the Rio Grande border</span>. <span class=\"p\">This Mexican Cession raised whether the new lands would be slave or free.</span>"
+ },
+ {
+  "period": 5,
+  "module": 1,
+  "term": "California Gold Rush",
+  "date": "1848–1855",
+  "theme": "Migration and Settlement",
+  "html": "<span class=\"b\">The California Gold Rush</span> <span class=\"r\">began with gold at Sutter's Mill in 1848 and drew a flood of \"forty-niners,\" including Chinese immigrants</span>. <span class=\"p\">California's fast growth led it to seek free-state statehood, sparking the Crisis of 1850.</span>"
+ },
+ {
+  "period": 5,
+  "module": 1,
+  "term": "Californios",
+  "date": "1840s–1850s",
+  "theme": "Migration and Settlement",
+  "html": "<span class=\"b\">Californios</span> <span class=\"r\">were Spanish-speaking Mexican Californians who lost much of their land and power after the U.S. takeover</span>. <span class=\"p\">Their story shows how expansion pushed aside Mexican and Native peoples despite treaty promises.</span>"
+ },
+ {
+  "period": 5,
+  "module": 1,
+  "term": "Gadsden Purchase",
+  "date": "1853",
+  "theme": "Geography and Environment",
+  "html": "<span class=\"b\">The Gadsden Purchase</span> <span class=\"r\">bought land in southern Arizona and New Mexico from Mexico for $10 million</span>. <span class=\"p\">It gave a southern transcontinental railroad route and completed the continental U.S.</span>"
+ },
+ {
+  "period": 5,
+  "module": 2,
+  "term": "Free Soil Party",
+  "date": "1848",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Free Soil Party</span> <span class=\"r\">opposed slavery's spread into the western territories, mainly to save land for free white farmers</span>. <span class=\"p\">It showed growing Northern anti-expansion feeling and later merged into the Republicans.</span>"
+ },
+ {
+  "period": 5,
+  "module": 2,
+  "term": "Popular Sovereignty",
+  "date": "1848–1854",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Popular sovereignty</span> <span class=\"r\">let a territory's settlers vote on slavery, an idea pushed by Lewis Cass and Stephen Douglas</span>. <span class=\"p\">It seemed a democratic compromise but caused violence, especially in Kansas.</span>"
+ },
+ {
+  "period": 5,
+  "module": 2,
+  "term": "Compromise of 1850",
+  "date": "1850",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Compromise of 1850</span> <span class=\"r\">admitted California as free, used popular sovereignty in Utah and New Mexico, ended D.C.'s slave trade, and toughened the Fugitive Slave Act</span>. <span class=\"p\">It delayed secession a decade but didn't settle slavery.</span>"
+ },
+ {
+  "period": 5,
+  "module": 2,
+  "term": "Fugitive Slave Act",
+  "date": "1850",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Fugitive Slave Act</span> <span class=\"r\">required Northerners to help catch escaped enslaved people and denied the accused a jury trial</span>. <span class=\"p\">It angered many Northerners and turned more of them against slavery.</span>"
+ },
+ {
+  "period": 5,
+  "module": 2,
+  "term": "Uncle Tom's Cabin",
+  "date": "1852",
+  "theme": "Culture and Society",
+  "html": "<span class=\"b\">Uncle Tom's Cabin</span> <span class=\"r\">was Harriet Beecher Stowe's novel showing slavery's cruelty and the breakup of enslaved families</span>. <span class=\"p\">A bestseller, it built Northern antislavery feeling and was hated in the South.</span>"
+ },
+ {
+  "period": 5,
+  "module": 2,
+  "term": "Underground Railroad (Harriet Tubman)",
+  "date": "1830s–1860",
+  "theme": "Culture and Society",
+  "html": "<span class=\"b\">The Underground Railroad</span> <span class=\"r\">was a secret network of free Black and white helpers guiding enslaved people to freedom; Harriet Tubman led many escapes</span>. <span class=\"p\">It showed enslaved resistance and fed Southern anger at the North.</span>"
+ },
+ {
+  "period": 5,
+  "module": 2,
+  "term": "Know-Nothing (American) Party",
+  "date": "1849–1856",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Know-Nothing (American) Party</span> <span class=\"r\">was a nativist party opposed to immigrants, especially Irish and German Catholics</span>. <span class=\"p\">It grew briefly as the Whigs fell apart, then split over slavery.</span>"
+ },
+ {
+  "period": 5,
+  "module": 2,
+  "term": "Kansas-Nebraska Act",
+  "date": "1854",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Kansas-Nebraska Act</span> <span class=\"r\">was Stephen Douglas's law letting Kansas and Nebraska decide slavery by popular sovereignty, repealing the Missouri Compromise line</span>. <span class=\"p\">It reopened the West to slavery, destroyed the Whigs, and led to the Republicans.</span>"
+ },
+ {
+  "period": 5,
+  "module": 2,
+  "term": "Rise of the Republican Party",
+  "date": "1854–1860",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Republican Party</span> <span class=\"r\">formed in 1854 from Free Soilers, Northern Whigs, and anti-Nebraska Democrats to stop slavery's spread</span>. <span class=\"p\">It became the North's main party and won the presidency with Lincoln in 1860.</span>"
+ },
+ {
+  "period": 5,
+  "module": 3,
+  "term": "Bleeding Kansas",
+  "date": "1854–1859",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Bleeding Kansas</span> <span class=\"r\">was violence between pro-slavery and antislavery settlers, including the sack of Lawrence and John Brown's Pottawatomie killings</span>. <span class=\"p\">It showed popular sovereignty had failed and made the sectional crisis worse.</span>"
+ },
+ {
+  "period": 5,
+  "module": 3,
+  "term": "Caning of Charles Sumner",
+  "date": "1856",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Senator Charles Sumner</span> <span class=\"r\">was caned on the Senate floor by Rep. Preston Brooks after his \"Crime Against Kansas\" speech</span>. <span class=\"p\">Northern outrage and Southern cheers showed how divided the nation was.</span>"
+ },
+ {
+  "period": 5,
+  "module": 3,
+  "term": "Dred Scott v. Sandford",
+  "date": "1857",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Dred Scott v. Sandford</span> <span class=\"r\">was the Supreme Court ruling that Black people were not citizens and Congress could not ban slavery in the territories</span>. <span class=\"p\">It voided the Missouri Compromise, angered the North, and boosted Republicans.</span>"
+ },
+ {
+  "period": 5,
+  "module": 3,
+  "term": "Lecompton Constitution",
+  "date": "1857–1858",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Lecompton Constitution</span> <span class=\"r\">was a pro-slavery Kansas constitution made through a rigged process and backed by President Buchanan</span>. <span class=\"p\">Douglas opposed it, which split the Democratic Party by section.</span>"
+ },
+ {
+  "period": 5,
+  "module": 3,
+  "term": "Lincoln-Douglas Debates (Freeport Doctrine)",
+  "date": "1858",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Lincoln-Douglas Debates</span> <span class=\"r\">were 1858 Illinois Senate debates; Douglas's Freeport Doctrine said territories could block slavery by not passing laws protecting it</span>. <span class=\"p\">Douglas kept his seat but lost Southern support; Lincoln became a national figure.</span>"
+ },
+ {
+  "period": 5,
+  "module": 3,
+  "term": "John Brown's Raid on Harpers Ferry",
+  "date": "1859",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">John Brown</span> <span class=\"r\">raided the federal arsenal at Harpers Ferry, Virginia, to start a slave revolt; he was captured and hanged</span>. <span class=\"p\">Southerners saw proof of Northern hostility; some Northerners saw a martyr.</span>"
+ },
+ {
+  "period": 5,
+  "module": 3,
+  "term": "Election of 1860",
+  "date": "1860",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Abraham Lincoln</span> <span class=\"r\">won the 1860 election with only Northern electoral votes while the Democrats split between Douglas and Breckinridge</span>. <span class=\"p\">His win led Southern states to begin seceding.</span>"
+ },
+ {
+  "period": 5,
+  "module": 3,
+  "term": "Crittenden Compromise",
+  "date": "1860–1861",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Crittenden Compromise</span> <span class=\"r\">proposed protecting slavery south of the 36°30′ line with a constitutional amendment</span>. <span class=\"p\">Lincoln and the Republicans rejected it, ending the last major attempt at compromise.</span>"
+ },
+ {
+  "period": 5,
+  "module": 3,
+  "term": "Secession / Confederate States of America",
+  "date": "1860–1861",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">South Carolina</span> <span class=\"r\">seceded in December 1860, and other Deep South states followed and formed the Confederacy with Jefferson Davis as president</span>. <span class=\"p\">Secession to protect slavery led directly to the Civil War.</span>"
+ },
+ {
+  "period": 5,
+  "module": 4,
+  "term": "Fort Sumter",
+  "date": "1861",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Confederate forces</span> <span class=\"r\">fired on Fort Sumter in Charleston Harbor in April 1861 when Lincoln resupplied it</span>. <span class=\"p\">The war began, Lincoln called for volunteers, and four more Southern states seceded.</span>"
+ },
+ {
+  "period": 5,
+  "module": 4,
+  "term": "Border States",
+  "date": "1861–1865",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Border States</span> <span class=\"r\">were slave states that stayed in the Union: Delaware, Maryland, Kentucky, and Missouri (later West Virginia)</span>. <span class=\"p\">Keeping them was vital, one reason Lincoln moved slowly on emancipation.</span>"
+ },
+ {
+  "period": 5,
+  "module": 4,
+  "term": "Anaconda Plan",
+  "date": "1861",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Anaconda Plan</span> <span class=\"r\">was the Union plan to blockade Southern ports and take the Mississippi River to squeeze the Confederacy</span>. <span class=\"p\">It used Northern naval and industrial strength to wear the South down.</span>"
+ },
+ {
+  "period": 5,
+  "module": 4,
+  "term": "\"King Cotton\" Diplomacy",
+  "date": "1861–1863",
+  "theme": "America in the World",
+  "html": "<span class=\"b\">\"King Cotton\" diplomacy</span> <span class=\"r\">was the Confederate hope that Britain and France would recognize and aid the South to get cotton</span>. <span class=\"p\">It failed: Britain had extra cotton and other sources and wouldn't back slavery.</span>"
+ },
+ {
+  "period": 5,
+  "module": 4,
+  "term": "Antietam",
+  "date": "1862",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Battle of Antietam</span> <span class=\"r\">in Maryland was the war's bloodiest single day and stopped Lee's first invasion of the North</span>. <span class=\"p\">It gave Lincoln the victory he needed to issue the Emancipation Proclamation.</span>"
+ },
+ {
+  "period": 5,
+  "module": 4,
+  "term": "Emancipation Proclamation",
+  "date": "1863",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Emancipation Proclamation</span> <span class=\"r\">freed enslaved people in Confederate-held areas starting January 1, 1863, but not in the Border States</span>. <span class=\"p\">It made ending slavery a war goal, let Black men join the Union army, and kept Britain out.</span>"
+ },
+ {
+  "period": 5,
+  "module": 4,
+  "term": "Homestead Act / Pacific Railway Act / Morrill Act",
+  "date": "1862",
+  "theme": "Work, Exchange, and Technology",
+  "html": "<span class=\"b\">The Homestead, Pacific Railway, and Morrill Acts</span> <span class=\"r\">gave settlers 160 acres of western land, funded a transcontinental railroad, and gave states land for colleges</span>. <span class=\"p\">With the South gone, Republicans passed laws to develop the West and economy.</span>"
+ },
+ {
+  "period": 5,
+  "module": 4,
+  "term": "Suspension of Habeas Corpus",
+  "date": "1861–1865",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Lincoln</span> <span class=\"r\">suspended habeas corpus, first in Maryland, so suspected disloyal people could be held without trial</span>. <span class=\"p\">It raised wartime civil liberties questions; Ex parte Milligan (1866) later limited military trials.</span>"
+ },
+ {
+  "period": 5,
+  "module": 4,
+  "term": "Conscription and the New York City Draft Riots",
+  "date": "1863",
+  "theme": "Culture and Society",
+  "html": "<span class=\"b\">The Union draft</span> <span class=\"r\">let wealthier men hire a substitute or pay $300, sparking the NYC Draft Riots, where mostly Irish workers attacked Black residents</span>. <span class=\"p\">It showed Northern class and racial tension: \"a rich man's war and a poor man's fight.\"</span>"
+ },
+ {
+  "period": 5,
+  "module": 4,
+  "term": "Copperheads",
+  "date": "1861–1865",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Copperheads</span> <span class=\"r\">were Northern Peace Democrats who opposed the war and wanted a negotiated peace with the South</span>. <span class=\"p\">They showed divisions in the North and were seen by many as disloyal.</span>"
+ },
+ {
+  "period": 5,
+  "module": 5,
+  "term": "Gettysburg and Vicksburg (1863)",
+  "date": "1863",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Gettysburg and Vicksburg</span> <span class=\"r\">were July 1863 Union victories: Lee's invasion of Pennsylvania failed, and Grant took the Mississippi River</span>. <span class=\"p\">Together they turned the war in the Union's favor.</span>"
+ },
+ {
+  "period": 5,
+  "module": 5,
+  "term": "Gettysburg Address",
+  "date": "1863",
+  "theme": "Culture and Society",
+  "html": "<span class=\"b\">The Gettysburg Address</span> <span class=\"r\">was Lincoln's short battlefield speech calling for \"a new birth of freedom\" and government \"of the people, by the people, for the people\"</span>. <span class=\"p\">It recast the war as a fight for equality and democracy, not just Union.</span>"
+ },
+ {
+  "period": 5,
+  "module": 5,
+  "term": "African American Soldiers (54th Massachusetts)",
+  "date": "1863–1865",
+  "theme": "Culture and Society",
+  "html": "<span class=\"b\">About 180,000 Black soldiers</span> <span class=\"r\">served the Union, including the 54th Massachusetts, which led the attack on Fort Wagner</span>. <span class=\"p\">They helped win the war and strengthened Black citizenship claims, despite unequal pay at first.</span>"
+ },
+ {
+  "period": 5,
+  "module": 5,
+  "term": "Total War / Sherman's March to the Sea",
+  "date": "1864",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">William T. Sherman</span> <span class=\"r\">took Atlanta and marched to Savannah, destroying railroads, crops, and property to break the South's will to fight</span>. <span class=\"p\">It showed total war in action and helped Lincoln win reelection.</span>"
+ },
+ {
+  "period": 5,
+  "module": 5,
+  "term": "Election of 1864",
+  "date": "1864",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Lincoln</span> <span class=\"r\">beat Democrat George McClellan in 1864, with Andrew Johnson as running mate, helped by Atlanta's fall</span>. <span class=\"p\">His win meant the war would go on until the Union won and slavery ended.</span>"
+ },
+ {
+  "period": 5,
+  "module": 5,
+  "term": "Appomattox",
+  "date": "1865",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Robert E. Lee</span> <span class=\"r\">surrendered to Ulysses S. Grant at Appomattox Court House, Virginia, in April 1865</span>. <span class=\"p\">It effectively ended the Civil War; Lincoln was assassinated days later.</span>"
+ },
+ {
+  "period": 5,
+  "module": 5,
+  "term": "13th Amendment",
+  "date": "1865",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The 13th Amendment</span> <span class=\"r\">abolished slavery throughout the United States, except as punishment for a crime</span>. <span class=\"p\">It permanently ended slavery, going further than the Emancipation Proclamation.</span>"
+ },
+ {
+  "period": 5,
+  "module": 6,
+  "term": "Ten Percent Plan / Wade-Davis Bill",
+  "date": "1863–1864",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Lincoln's Ten Percent Plan</span> <span class=\"r\">readmitted a Southern state once 10% of its 1860 voters swore loyalty; the Wade-Davis Bill wanted a majority, and Lincoln pocket-vetoed it</span>. <span class=\"p\">It began the president-Congress fight over Reconstruction.</span>"
+ },
+ {
+  "period": 5,
+  "module": 6,
+  "term": "Freedmen's Bureau",
+  "date": "1865–1872",
+  "theme": "Culture and Society",
+  "html": "<span class=\"b\">The Freedmen's Bureau</span> <span class=\"r\">was a federal agency giving food, schools, and legal help to freed people and poor whites</span>. <span class=\"p\">It built many Black schools and colleges but was underfunded and short-lived.</span>"
+ },
+ {
+  "period": 5,
+  "module": 6,
+  "term": "Presidential Reconstruction (Andrew Johnson)",
+  "date": "1865–1866",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Andrew Johnson</span> <span class=\"r\">pardoned many ex-Confederates and let Southern states rejoin quickly with few protections for freed people</span>. <span class=\"p\">Former Confederates regained power, angering Republicans in Congress.</span>"
+ },
+ {
+  "period": 5,
+  "module": 6,
+  "term": "Black Codes",
+  "date": "1865–1866",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Black Codes</span> <span class=\"r\">were Southern state laws that restricted freed people's rights and forced them into labor contracts</span>. <span class=\"p\">They showed the South trying to keep near-slavery and pushed Congress to take over Reconstruction.</span>"
+ },
+ {
+  "period": 5,
+  "module": 6,
+  "term": "Radical Republicans",
+  "date": "1865–1877",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Radical Republicans</span> <span class=\"r\">like Thaddeus Stevens and Charles Sumner wanted to punish the South and protect freed people's rights</span>. <span class=\"p\">They led Reconstruction, passing the 14th Amendment and the Reconstruction Acts.</span>"
+ },
+ {
+  "period": 5,
+  "module": 6,
+  "term": "14th Amendment",
+  "date": "1868",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The 14th Amendment</span> <span class=\"r\">made everyone born in the U.S. a citizen and guaranteed equal protection of the laws and due process</span>. <span class=\"p\">It became the basis for later civil rights rulings, though weakly enforced at first.</span>"
+ },
+ {
+  "period": 5,
+  "module": 6,
+  "term": "Reconstruction Acts (1867)",
+  "date": "1867",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Reconstruction Acts</span> <span class=\"r\">split the South into five military districts and required states to ratify the 14th Amendment and give Black men the vote to rejoin</span>. <span class=\"p\">This began Congressional (Radical) Reconstruction.</span>"
+ },
+ {
+  "period": 5,
+  "module": 6,
+  "term": "Impeachment of Andrew Johnson",
+  "date": "1868",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Andrew Johnson</span> <span class=\"r\">was impeached for firing War Secretary Edwin Stanton, breaking the Tenure of Office Act, but acquitted by one Senate vote</span>. <span class=\"p\">He stayed in office but lost power in his fight with Congress.</span>"
+ },
+ {
+  "period": 5,
+  "module": 7,
+  "term": "15th Amendment",
+  "date": "1870",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The 15th Amendment</span> <span class=\"r\">banned denying the vote based on race, color, or previous condition of servitude</span>. <span class=\"p\">Black men gained the vote, but it excluded women and left loopholes like poll taxes and literacy tests.</span>"
+ },
+ {
+  "period": 5,
+  "module": 7,
+  "term": "Women's Suffrage Split (NWSA vs. AWSA)",
+  "date": "1869",
+  "theme": "Culture and Society",
+  "html": "<span class=\"b\">The women's suffrage movement</span> <span class=\"r\">split in 1869: Stanton and Anthony's NWSA opposed the 15th Amendment for leaving out women; Lucy Stone's AWSA backed it</span>. <span class=\"p\">The split weakened the movement until they rejoined in 1890.</span>"
+ },
+ {
+  "period": 5,
+  "module": 7,
+  "term": "Sharecropping",
+  "date": "1865–1900s",
+  "theme": "Work, Exchange, and Technology",
+  "html": "<span class=\"b\">Sharecropping</span> <span class=\"r\">had landless farmers, mostly freed people, work land for a share of the crop, often trapped by debt</span>. <span class=\"p\">It kept many Black Southerners poor and tied to the land, a new form of bondage.</span>"
+ },
+ {
+  "period": 5,
+  "module": 7,
+  "term": "Black Churches",
+  "date": "1865–1877",
+  "theme": "Culture and Society",
+  "html": "<span class=\"b\">Black churches</span> <span class=\"r\">were independent congregations that freed people formed and controlled after the war</span>. <span class=\"p\">They became centers of Black community life, education, and political leadership.</span>"
+ },
+ {
+  "period": 5,
+  "module": 7,
+  "term": "Black Officeholders",
+  "date": "1867–1877",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Black officeholders</span> <span class=\"r\">included hundreds of state legislators and members of Congress like Senator Hiram Revels</span>. <span class=\"p\">They showed Black political power during Reconstruction, which was later reversed.</span>"
+ },
+ {
+  "period": 5,
+  "module": 7,
+  "term": "Carpetbaggers and Scalawags",
+  "date": "1865–1877",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">\"Carpetbaggers\" and \"scalawags\"</span> <span class=\"r\">were Southern Democrats' insults for Northerners who moved South and white Southerners who backed Republicans</span>. <span class=\"p\">They were used to attack Reconstruction governments as corrupt and illegitimate.</span>"
+ },
+ {
+  "period": 5,
+  "module": 7,
+  "term": "Ku Klux Klan / Enforcement Acts",
+  "date": "1865–1871",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Ku Klux Klan</span> <span class=\"r\">used violence and terror against Black voters and Republicans, so Congress passed the Enforcement Acts (1870–1871)</span>. <span class=\"p\">The Klan was weakened, but white violence and intimidation continued.</span>"
+ },
+ {
+  "period": 5,
+  "module": 8,
+  "term": "Grant Administration Scandals (Crédit Mobilier)",
+  "date": "1869–1877",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">Grant's administration</span> <span class=\"r\">was hit by scandals like Crédit Mobilier, where a railroad construction company bribed members of Congress</span>. <span class=\"p\">The corruption cut Northern support for Reconstruction.</span>"
+ },
+ {
+  "period": 5,
+  "module": 8,
+  "term": "Panic of 1873",
+  "date": "1873",
+  "theme": "Work, Exchange, and Technology",
+  "html": "<span class=\"b\">The Panic of 1873</span> <span class=\"r\">was a depression set off by railroad overbuilding and bank failures</span>. <span class=\"p\">It turned Northern attention to the economy and away from Reconstruction.</span>"
+ },
+ {
+  "period": 5,
+  "module": 8,
+  "term": "Redeemers",
+  "date": "1870s",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Redeemers</span> <span class=\"r\">were white Southern Democrats who took back state governments from Republicans, often through violence and fraud</span>. <span class=\"p\">They undid Reconstruction gains and set up white rule in the South.</span>"
+ },
+ {
+  "period": 5,
+  "module": 8,
+  "term": "Slaughterhouse Cases / U.S. v. Cruikshank",
+  "date": "1873–1876",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Slaughterhouse Cases and U.S. v. Cruikshank</span> <span class=\"r\">read the 14th Amendment narrowly: federal power could punish only states, not individuals, for violating rights</span>. <span class=\"p\">They weakened federal protection of Black civil rights.</span>"
+ },
+ {
+  "period": 5,
+  "module": 8,
+  "term": "Election of 1876 / Compromise of 1877",
+  "date": "1876–1877",
+  "theme": "Politics and Power",
+  "html": "<span class=\"b\">The Election of 1876</span> <span class=\"r\">between Rutherford B. Hayes and Samuel Tilden was disputed; in the Compromise of 1877, Hayes won and federal troops left the South</span>. <span class=\"p\">It ended Reconstruction, leaving freed people without federal protection.</span>"
  }
 ]

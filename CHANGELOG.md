@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.2.0](https://github.com/coolguy1333/Cards/compare/v2.1.1...v2.2.0) (2026-12-05)
+
+
+### Features
+
+* add APUSH Period 5 cards (1844–1877) ([18da059](https://github.com/coolguy1333/Cards/commit/18da0598a21a0757da337fd6627e36c663f0c458))
+* add APUSH Period 5 cards (1844–1877) ([a641776](https://github.com/coolguy1333/Cards/commit/a6417766f007cbf5de87eb30bbaf3175bf8d2ef8))
+
+
+### Bug Fixes
+
+* tighten Period 5 card wording to match existing cards ([ae321d3](https://github.com/coolguy1333/Cards/commit/ae321d387b6501e1e6fcb07364723d9368443bdc))
+
 ## [2.1.1](https://github.com/coolguy1333/Cards/compare/v2.1.0...v2.1.1) (2026-11-30)
 
 

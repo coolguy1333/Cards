@@ -6,7 +6,6 @@
 ### Features
 
 * add APUSH Period 5 cards (1844–1877) ([18da059](https://github.com/coolguy1333/Cards/commit/18da0598a21a0757da337fd6627e36c663f0c458))
-* add APUSH Period 5 cards (1844–1877) ([a641776](https://github.com/coolguy1333/Cards/commit/a6417766f007cbf5de87eb30bbaf3175bf8d2ef8))
 
 
 ### Bug Fixes

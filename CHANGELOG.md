@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.2.1](https://github.com/coolguy1333/Cards/compare/v2.2.0...v2.2.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* Docker defaults, production SESSION_SECRET and configurable trust proxy ([a1d81a8](https://github.com/coolguy1333/Cards/commit/a1d81a8971130bf16f8c95286df5e3070f640dda))
+* make the documented docker run keep data on port 8080 ([cd2d6a6](https://github.com/coolguy1333/Cards/commit/cd2d6a631d1dff4016d2724c9fe5b38bf43970b6))
+* require SESSION_SECRET in production and make trust proxy configurable ([2fca259](https://github.com/coolguy1333/Cards/commit/2fca25904976d00acb20699ad42699f408f1abd3))
+* treat TRUST_PROXY=true as the safe private-proxy default ([2594289](https://github.com/coolguy1333/Cards/commit/2594289985f64db558dca6459804fb1a6a496e25))
+* treat TRUST_PROXY=true as the safe private-proxy default ([502275d](https://github.com/coolguy1333/Cards/commit/502275d8b7801da35561920c716328df45711da5))
+
 ## [2.2.0](https://github.com/coolguy1333/Cards/compare/v2.1.1...v2.2.0) (2026-12-05)
 
 

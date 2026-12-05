@@ -14,7 +14,8 @@ test('TRUST_PROXY parsing', () => {
   assert.equal(t.trustProxySetting(undefined), 'loopback, uniquelocal');
   assert.equal(t.trustProxySetting(' '), 'loopback, uniquelocal');
   assert.equal(t.trustProxySetting('false'), false);
-  assert.equal(t.trustProxySetting('TRUE'), true);
+  assert.equal(t.trustProxySetting('TRUE'), 'loopback, uniquelocal');
+  assert.equal(t.trustProxySetting('true'), 'loopback, uniquelocal');
   assert.equal(t.trustProxySetting('2'), 2);
   assert.equal(t.trustProxySetting('10.0.0.0/8, 203.0.113.5'), '10.0.0.0/8, 203.0.113.5');
 });

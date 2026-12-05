@@ -37,6 +37,11 @@ const LEGACY_SESSION_COOKIE = 'classcards_session';
 const SESSION_COOKIE = SECURE_COOKIES ? `__Host-${LEGACY_SESSION_COOKIE}` : LEGACY_SESSION_COOKIE;
 
 let SESSION_SECRET = process.env.SESSION_SECRET;
+if (!SESSION_SECRET && process.env.NODE_ENV === 'production') {
+  // A random secret would sign everyone out on every restart, so production must set one.
+  throw new Error('SESSION_SECRET is not set. Set it to a long random string (openssl rand -hex 32) '
+    + 'before starting ClassCards with NODE_ENV=production.');
+}
 if (!SESSION_SECRET) {
   SESSION_SECRET = crypto.randomBytes(32).toString('hex');
   console.warn('SESSION_SECRET not set — using a random one (everyone is signed out on restart).');
@@ -50,7 +55,18 @@ const oauth = GOOGLE_CLIENT_ID
   : null;
 
 const app = express();
-app.set('trust proxy', 1); // correct protocol/IP behind nginx, Caddy, Cloudflare Tunnel, etc.
+// Which proxies may set X-Forwarded-For/-Proto. The default trusts only proxies on this machine or a
+// private network (local nginx, Docker bridge, a LAN Cloudflare Tunnel), so a client connecting
+// directly can't fake its address to get around the rate limit. Accepts any Express value:
+// true/false, a hop count, or a comma-separated list of names/IPs/CIDRs.
+function trustProxySetting(v) {
+  const s = String(v ?? '').trim();
+  if (!s) return 'loopback, uniquelocal';
+  if (/^(true|false)$/i.test(s)) return s.toLowerCase() === 'true';
+  if (/^\d+$/.test(s)) return Number(s);
+  return s;
+}
+app.set('trust proxy', trustProxySetting(process.env.TRUST_PROXY));
 app.disable('x-powered-by');
 app.use((req, res, next) => {
   res.set({
@@ -513,4 +529,4 @@ function start() {
 
 if (require.main === module) start();
 
-module.exports = { app, db, oauth, isAllowed, usageOf, SESSION_COOKIE, LEGACY_SESSION_COOKIE, MAX_USER_BYTES };
+module.exports = { app, db, trustProxySetting, oauth, isAllowed, usageOf, SESSION_COOKIE, LEGACY_SESSION_COOKIE, MAX_USER_BYTES };

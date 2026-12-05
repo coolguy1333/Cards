@@ -61,8 +61,10 @@ const app = express();
 // true/false, a hop count, or a comma-separated list of names/IPs/CIDRs.
 function trustProxySetting(v) {
   const s = String(v ?? '').trim();
-  if (!s) return 'loopback, uniquelocal';
-  if (/^(true|false)$/i.test(s)) return s.toLowerCase() === 'true';
+  // WebManager passes TRUST_PROXY=true as a plain "behind a proxy" flag. Express's `true` trusts every
+  // hop, so a client-sent X-Forwarded-For would win; treat it like the default (private proxies only).
+  if (!s || /^true$/i.test(s)) return 'loopback, uniquelocal';
+  if (/^false$/i.test(s)) return false;
   if (/^\d+$/.test(s)) return Number(s);
   return s;
 }

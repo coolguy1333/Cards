@@ -55,7 +55,7 @@ Sign-in uses the authorization code flow with `state`, PKCE (S256) and an ID-tok
 | `WRITE_LIMIT_PER_MINUTE` | `120` | Create/edit/delete requests per user per minute (per address when signed out). `0` = no limit. |
 | `DB_PATH` / `DATA_DIR` | `./data/classcards.db` | SQLite file location |
 | `PORT` / `HOST` | `3000` / `0.0.0.0` | Listen address |
-| `TRUST_PROXY` | `loopback, uniquelocal` | Which reverse proxies may set `X-Forwarded-For` / `X-Forwarded-Proto` (Express [`trust proxy`](https://expressjs.com/en/guide/behind-proxies.html) values: `true`/`false`, a hop count, or a comma-separated list of IPs, CIDRs or `loopback`/`linklocal`/`uniquelocal`). The default covers nginx on the same machine, Docker and a proxy or tunnel on a private network, and stops clients that connect directly from faking their address. Set your proxy's address if it is elsewhere. |
+| `TRUST_PROXY` | `loopback, uniquelocal` | Which reverse proxies may set `X-Forwarded-For` / `X-Forwarded-Proto` (Express [`trust proxy`](https://expressjs.com/en/guide/behind-proxies.html) values: `false`, a hop count, or a comma-separated list of IPs, CIDRs or `loopback`/`linklocal`/`uniquelocal`). The default covers nginx on the same machine, Docker and a proxy or tunnel on a private network, and stops clients that connect directly from faking their address. `true` (what WebManager passes) means the same as the default, not "trust every hop". Set your proxy's address if it is elsewhere. |
 
 > Google only allows `http://` for `localhost`. For anything else, use HTTPS on a real domain, for example with Caddy, nginx, or a Cloudflare Tunnel in front of the LXC.
 

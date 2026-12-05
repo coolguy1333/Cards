@@ -10,7 +10,8 @@ COPY public ./public
 COPY seed ./seed
 
 FROM node:22-slim
-ENV NODE_ENV=production
+# Defaults for plain `docker run`; WebManager sets its own PORT and DATA_DIR, which win.
+ENV NODE_ENV=production PORT=8080 DATA_DIR=/data
 WORKDIR /app
 RUN groupadd --system app && useradd --system --gid app --home /app app \
     && mkdir -p /data && chown app:app /data

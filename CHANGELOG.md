@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.2](https://github.com/coolguy1333/Cards/compare/v2.2.1...v2.2.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* replace personal email with routing address ([437d335](https://github.com/coolguy1333/Cards/commit/437d335e6ae52b98cfb247d7582186af2233dc8d))
+* replace personal email with routing address ([3558500](https://github.com/coolguy1333/Cards/commit/3558500fbcc832c95f64480db77d3ca259ce0124))
+
 ## [2.2.1](https://github.com/coolguy1333/Cards/compare/v2.2.0...v2.2.1) (2026-12-05)
 
 

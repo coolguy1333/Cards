@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.3](https://github.com/coolguy1333/Cards/compare/v2.2.2...v2.2.3) (2026-12-15)
+
+
+### Bug Fixes
+
+* remove owner-specific setup details ([107a9c6](https://github.com/coolguy1333/Cards/commit/107a9c6d0b7a416b280467a1b075a4e92135960e))
+* remove owner-specific setup details ([a23f375](https://github.com/coolguy1333/Cards/commit/a23f375c31af465b10b613d6ee8ce0ffa0fc2042))
+
 ## [2.2.2](https://github.com/coolguy1333/Cards/compare/v2.2.1...v2.2.2) (2026-12-14)
 
 

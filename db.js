@@ -113,8 +113,7 @@ db.transaction(() => {
     ON CONFLICT(slug) DO UPDATE SET name = excluded.name, fields = excluded.fields`);
   for (const l of BUILTIN_LAYOUTS) upsertLayout.run({ ...l, fields: JSON.stringify(l.fields) });
 
-  // Built-in APUSH class + cards. Cards missing from the database are added on every start,
-  // so new seed cards reach existing installs; existing cards are never changed.
+  // Built-in APUSH class + cards, added when the class has no cards yet.
   // The class is found by its fixed slug, so renaming it never creates a second copy. Installs
   // from before the slug existed get it on the original built-in row (found by name, once).
   db.prepare(`UPDATE classes SET slug = 'apush'
@@ -132,7 +131,9 @@ db.transaction(() => {
     .map(r => { const f = JSON.parse(r.fields); return keyOf(f.period, f.module, f.term); }));
   const ins = db.prepare(`INSERT INTO cards (class_id, owner_id, fields, is_html) VALUES (?, NULL, ?, 1)`);
   let added = 0;
-  for (const c of seed) {
+  // Only seed an empty class: cards are edited and deleted through the connector, which must stay deleted.
+  const classIsEmpty = !db.prepare('SELECT 1 FROM cards WHERE class_id = ? AND owner_id IS NULL').get(classId);
+  for (const c of classIsEmpty ? seed : []) {
     if (have.has(keyOf(c.period, c.module, c.term))) continue;
     ins.run(classId, JSON.stringify({
       period: c.period, module: c.module, term: c.term, date: c.date, theme: c.theme, body: c.html,
@@ -141,5 +142,19 @@ db.transaction(() => {
   }
   if (added) console.log(`Added ${added} built-in APUSH cards.`);
 })();
+
+// Sign-in was removed: everything is one shared, public set of classes, layouts and cards that is only
+// changed through the MCP connector (see mcp.js). Anything an old user account made becomes shared
+// content (a copy of the database is kept first, once). The users table stays as it was.
+{
+  const TABLES = ['layouts', 'classes', 'cards'];
+  const n = TABLES.reduce((sum, t) => sum + db.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE owner_id IS NOT NULL`).get().n, 0);
+  if (n) {
+    const backup = `${DB_PATH}.before-no-signin`;
+    if (!fs.existsSync(backup)) db.prepare('VACUUM INTO ?').run(backup); // can't run inside a transaction
+    db.transaction(() => { for (const t of TABLES) db.prepare(`UPDATE ${t} SET owner_id = NULL WHERE owner_id IS NOT NULL`).run(); })();
+    console.log(`Moved ${n} rows made by old accounts into the shared set (backup: ${backup}).`);
+  }
+}
 
 module.exports = db;

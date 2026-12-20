@@ -4,12 +4,11 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
+const TOKEN = 'test-token-0123456789abcdef0123456789abcdef';
+
 function setup(env = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'classcards-test-'));
-  Object.assign(process.env, {
-    DB_PATH: path.join(dir, 'test.db'), SESSION_SECRET: 'test-secret', NODE_ENV: 'test', DEV_LOGIN: '1',
-    BASE_URL: 'http://localhost:3000', GOOGLE_CLIENT_ID: '', GOOGLE_CLIENT_SECRET: '',
-  }, env);
+  Object.assign(process.env, { DB_PATH: path.join(dir, 'test.db'), NODE_ENV: 'test', MCP_TOKEN: TOKEN, BASE_URL: 'http://localhost:3000' }, env);
   const mod = require('../server.js');
   let server, base;
   const ready = new Promise(resolve => {
@@ -19,37 +18,19 @@ function setup(env = {}) {
   return { ...mod, ready, close, url: p => base + p, dir };
 }
 
-// A minimal cookie jar around fetch.
-class Client {
-  constructor(t, headers = {}) { this.t = t; this.jar = new Map(); this.headers = headers; }
-  cookieHeader() { return [...this.jar].map(([k, v]) => `${k}=${v}`).join('; '); }
-  store(res) {
-    for (const c of res.headers.getSetCookie()) {
-      const [pair] = c.split(';');
-      const i = pair.indexOf('=');
-      const name = pair.slice(0, i).trim();
-      const value = pair.slice(i + 1).trim();
-      if (!value || /expires=Thu, 01 Jan 1970/i.test(c) || /max-age=0\b/i.test(c)) this.jar.delete(name);
-      else this.jar.set(name, value);
-    }
-  }
-  async fetch(p, opts = {}) {
-    const headers = { ...this.headers, ...(opts.headers || {}) };
-    if (this.jar.size) headers.cookie = this.cookieHeader();
-    if (opts.json !== undefined) { headers['content-type'] = 'application/json'; opts.body = JSON.stringify(opts.json); }
-    const res = await fetch(this.t.url(p), { ...opts, headers, redirect: 'manual' });
-    this.store(res);
-    return res;
-  }
-  async json(p, opts) { const res = await this.fetch(p, opts); return { res, body: await res.json().catch(() => null) }; }
-  async signIn() { const res = await this.fetch('/auth/dev'); if (res.status !== 302) throw new Error(`dev sign-in ${res.status}`); return this; }
+// Calls one MCP tool and returns { isError, text, data } (data = parsed JSON when it is JSON).
+async function mcpCall(t, name, args = {}, token = TOKEN) {
+  const res = await fetch(t.url('/mcp'), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }),
+  });
+  if (!res.ok) return { status: res.status };
+  const { result } = await res.json();
+  const text = result.content[0].text;
+  let data = null;
+  try { data = JSON.parse(text); } catch { /* plain error text */ }
+  return { status: 200, isError: !!result.isError, text, data };
 }
 
-// Signs a cookie-session value the way cookie-session does (keygrip over "name=value").
-function signedSessionCookie(name, data, secret = 'test-secret') {
-  const Keygrip = require('keygrip');
-  const value = Buffer.from(JSON.stringify(data)).toString('base64');
-  return { value, sig: new Keygrip([secret]).sign(`${name}=${value}`) };
-}
-
-module.exports = { setup, Client, signedSessionCookie };
+module.exports = { setup, mcpCall, TOKEN };

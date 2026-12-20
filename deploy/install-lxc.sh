@@ -22,8 +22,8 @@ rsync -a --delete --exclude node_modules --exclude data --exclude .env --exclude
 
 if [ ! -f "$APP_DIR/.env" ]; then
   cp "$APP_DIR/.env.example" "$APP_DIR/.env"
-  sed -i "s/^SESSION_SECRET=.*/SESSION_SECRET=$(openssl rand -hex 32)/" "$APP_DIR/.env"
-  echo ">> Created $APP_DIR/.env — edit BASE_URL, GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, then: systemctl restart classcards"
+  sed -i "s/^MCP_TOKEN=.*/MCP_TOKEN=$(openssl rand -hex 32)/" "$APP_DIR/.env"
+  echo ">> Created $APP_DIR/.env — MCP_TOKEN was generated for you (it is the password of the /mcp connector); check BASE_URL, then: systemctl restart classcards"
 fi
 
 cd "$APP_DIR" && npm ci --omit=dev 2>/dev/null || npm install --omit=dev

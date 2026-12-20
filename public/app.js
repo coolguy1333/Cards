@@ -106,14 +106,17 @@ function renderHome() {
     ? `${classes.length} ${classes.length === 1 ? 'class' : 'classes'} · ${total} cards. Pick a class to start studying.`
     : 'No classes yet.';
   // classes with cards first, empty ones last
-  const sorted = [...classes].sort((a, b) => (b.cardCount > 0) - (a.cardCount > 0) || a.name.localeCompare(b.name));
+  const q = $('classSearch').value.trim().toLowerCase();
+  const shown = q ? classes.filter(c => c.name.toLowerCase().replace(/[^a-z0-9]/g, '').includes(q.replace(/[^a-z0-9]/g, '')) || c.name.toLowerCase().includes(q)) : classes;
+  const sorted = [...shown].sort((a, b) => (b.cardCount > 0) - (a.cardCount > 0) || a.name.localeCompare(b.name));
   $('homeGrid').innerHTML = sorted.map(c => `
     <a class="class-tile${c.cardCount ? '' : ' empty'}" href="#/class/${c.id}" style="--c:${esc(c.color)}">
       <span class="tile-name">${esc(c.name)}</span>
       <span class="tile-meta">${c.cardCount ? `${c.cardCount} ${c.cardCount === 1 ? 'card' : 'cards'}` : 'No cards yet'}</span>
       <span class="tile-layout">${esc(layoutById(c.layoutId)?.name || '')}</span>
-    </a>`).join('');
+    </a>`).join('') || '<div class="no-results">No classes match.</div>';
 }
+$('classSearch').addEventListener('input', renderHome);
 
 function route() {
   const m = /^#\/class\/(\d+)/.exec(location.hash);

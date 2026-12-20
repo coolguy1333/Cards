@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.0.0](https://github.com/coolguy1333/Cards/compare/v2.2.3...v3.0.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* remove sign-in, add MCP connector for reading and adding cards
+
+### Features
+
+* add a homepage that lists the classes ([958492a](https://github.com/coolguy1333/Cards/commit/958492ad15b44a7c7a9b621e2c03e6332c4ff368))
+* add a homepage that lists the classes ([8aaf9cb](https://github.com/coolguy1333/Cards/commit/8aaf9cbfb388ad634fe274f600991f70a479ee86))
+* remove sign-in, add MCP connector for reading and adding cards ([055ec5b](https://github.com/coolguy1333/Cards/commit/055ec5bdadd75ac28d80baac50d7955c4aa2fc16))
+* show class name in header, drop class nav bar and Home link ([2e0ae4c](https://github.com/coolguy1333/Cards/commit/2e0ae4c512a9297be2530d94e0a51a242f006a5b))
+* show the class name in the header and drop the nav bar in class view ([579250e](https://github.com/coolguy1333/Cards/commit/579250e02ed041f4a6791a58fed3b8407addf2a9))
+
 ## [2.2.3](https://github.com/coolguy1333/Cards/compare/v2.2.2...v2.2.3) (2026-12-15)
 
 

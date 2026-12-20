@@ -93,8 +93,7 @@ function cardInner(card, layout) {
 // ---------- header logo ----------
 function setLogo(name) {
   const logo = $('homeLink');
-  if (name) logo.textContent = name;
-  else logo.innerHTML = 'Class<span>Cards</span>';
+  logo.innerHTML = `${name ? esc(name) : 'Class'}<span>Cards</span>`;
 }
 
 // ---------- home ----------
@@ -133,7 +132,7 @@ async function selectClass(id) {
   resetFilters(false);
   const cls = currentClass();
   document.documentElement.style.setProperty('--accent', cls?.color || '#2962ff');
-  setLogo(cls ? `${cls.name} Cards` : null);
+  setLogo(cls ? cls.name : null);
   $('className').textContent = cls?.name || 'ClassCards';
   document.title = `${cls.name} · ClassCards`;
   $('classSub').textContent = cls ? `${layoutById(cls.layoutId)?.name || ''} layout · tap a card to flip` : '';

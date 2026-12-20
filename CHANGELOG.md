@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.2.0](https://github.com/coolguy1333/Cards/compare/v3.1.0...v3.2.0) (2026-12-20)
+
+
+### Features
+
+* show full class names under abbreviated tiles and make them searchable ([da7bd1c](https://github.com/coolguy1333/Cards/commit/da7bd1c0f6eefdac3205d027d80509cbb038069e))
+* show the full class name under abbreviated class tiles and search it ([aedd07d](https://github.com/coolguy1333/Cards/commit/aedd07d2d244905bac46aa43e87ec1a070b0a80c))
+
 ## [3.1.0](https://github.com/coolguy1333/Cards/compare/v3.0.1...v3.1.0) (2026-12-20)
 
 

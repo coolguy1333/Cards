@@ -277,3 +277,21 @@
   }
   .controls.range-controls{ position:static; }
   dialog.modal form > .field, dialog.modal .modal-body > .field{ flex:none; }
+
+  .site-header .logo{ text-decoration:none; color:inherit; }
+  .class-chip{ text-decoration:none; color:inherit; }
+  .class-chip.home-chip{ color:var(--gray); }
+  .home-grid{
+    max-width:900px; margin:0 auto; display:grid; gap:14px;
+    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+  }
+  .class-tile{
+    display:flex; flex-direction:column; gap:4px; text-decoration:none; color:inherit;
+    background:var(--card-bg); border:1px solid rgba(128,128,128,.25); border-top:5px solid var(--c);
+    border-radius:12px; padding:18px 18px 16px; transition:transform .12s, box-shadow .12s;
+  }
+  .class-tile:hover, .class-tile:focus-visible{ transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.12); }
+  .class-tile.empty{ opacity:.6; }
+  .tile-name{ font-weight:800; font-size:1.25rem; }
+  .tile-meta{ color:var(--c); font-weight:700; font-size:.9rem; }
+  .tile-layout{ color:var(--gray); font-size:.78rem; }

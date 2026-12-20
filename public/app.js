@@ -93,25 +93,50 @@ function cardInner(card, layout) {
 // ---------- class bar ----------
 function renderClassBar() {
   const bar = $('classBar');
-  bar.innerHTML = classes.map(c => `
-    <button class="class-chip${c.id === currentClassId ? ' active' : ''}" data-id="${c.id}" style="--c:${esc(c.color)}">
+  bar.innerHTML = '<a class="class-chip home-chip" href="#/">&larr; All classes</a>' + classes.map(c => `
+    <a class="class-chip${c.id === currentClassId ? ' active' : ''}" href="#/class/${c.id}" style="--c:${esc(c.color)}">
       <span class="dot"></span>${esc(c.name)}<span class="n">${c.cardCount}</span>
-    </button>`).join('');
-  bar.querySelectorAll('.class-chip[data-id]').forEach(b => b.addEventListener('click', () => {
-    const id = Number(b.dataset.id);
-    if (id !== currentClassId) selectClass(id);
-  }));
+    </a>`).join('');
 }
 
+// ---------- home ----------
+function renderHome() {
+  document.documentElement.style.removeProperty('--accent');
+  document.title = 'ClassCards';
+  const total = classes.reduce((n, c) => n + c.cardCount, 0);
+  $('homeSub').textContent = classes.length
+    ? `${classes.length} ${classes.length === 1 ? 'class' : 'classes'} · ${total} cards. Pick a class to start studying.`
+    : 'No classes yet.';
+  // classes with cards first, empty ones last
+  const sorted = [...classes].sort((a, b) => (b.cardCount > 0) - (a.cardCount > 0) || a.name.localeCompare(b.name));
+  $('homeGrid').innerHTML = sorted.map(c => `
+    <a class="class-tile${c.cardCount ? '' : ' empty'}" href="#/class/${c.id}" style="--c:${esc(c.color)}">
+      <span class="tile-name">${esc(c.name)}</span>
+      <span class="tile-meta">${c.cardCount ? `${c.cardCount} ${c.cardCount === 1 ? 'card' : 'cards'}` : 'No cards yet'}</span>
+      <span class="tile-layout">${esc(layoutById(c.layoutId)?.name || '')}</span>
+    </a>`).join('');
+}
+
+function route() {
+  const m = /^#\/class\/(\d+)/.exec(location.hash);
+  const id = m ? Number(m[1]) : null;
+  const isClass = id != null && classes.some(c => c.id === id);
+  $('home').hidden = isClass;
+  $('classView').hidden = !isClass;
+  window.scrollTo(0, 0);
+  if (isClass) selectClass(id); else renderHome();
+}
+window.addEventListener('hashchange', route);
+
 async function selectClass(id) {
-  if (!classes.some(c => c.id === id)) id = classes[0]?.id;
+  if (!classes.some(c => c.id === id)) return;
   currentClassId = id;
-  store.set('classcards.class', String(id));
   resetFilters(false);
   renderClassBar();
   const cls = currentClass();
   document.documentElement.style.setProperty('--accent', cls?.color || '#2962ff');
   $('className').textContent = cls?.name || 'ClassCards';
+  document.title = `${cls.name} · ClassCards`;
   $('classSub').textContent = cls ? `${layoutById(cls.layoutId)?.name || ''} layout · tap a card to flip` : '';
   $('root').innerHTML = '<div class="no-results">Loading…</div>';
   let loaded = [];
@@ -278,5 +303,5 @@ $('clearBtn').onclick = () => resetFilters();
     $('root').innerHTML = `<div class="no-results">Couldn’t load: ${esc(err.message)}</div>`;
     return;
   }
-  await selectClass(Number(store.get('classcards.class')) || classes[0]?.id);
+  route();
 })();

@@ -21,6 +21,7 @@ test('sign-in is gone and the site cannot be changed from the web', async () => 
   }
   const html = await (await fetch(t.url('/'))).text();
   assert.doesNotMatch(html, /Sign in|google/i);
+  assert.match(html, /id="homeGrid"/);
 });
 
 test('anyone can read the built-in APUSH cards', async () => {

@@ -90,19 +90,18 @@ function cardInner(card, layout) {
     </div>`;
 }
 
-// ---------- class bar ----------
-function renderClassBar() {
-  const bar = $('classBar');
-  bar.innerHTML = '<a class="class-chip home-chip" href="#/">&larr; All classes</a>' + classes.map(c => `
-    <a class="class-chip${c.id === currentClassId ? ' active' : ''}" href="#/class/${c.id}" style="--c:${esc(c.color)}">
-      <span class="dot"></span>${esc(c.name)}<span class="n">${c.cardCount}</span>
-    </a>`).join('');
+// ---------- header logo ----------
+function setLogo(name) {
+  const logo = $('homeLink');
+  if (name) logo.textContent = name;
+  else logo.innerHTML = 'Class<span>Cards</span>';
 }
 
 // ---------- home ----------
 function renderHome() {
   document.documentElement.style.removeProperty('--accent');
   document.title = 'ClassCards';
+  setLogo(null);
   const total = classes.reduce((n, c) => n + c.cardCount, 0);
   $('homeSub').textContent = classes.length
     ? `${classes.length} ${classes.length === 1 ? 'class' : 'classes'} · ${total} cards. Pick a class to start studying.`
@@ -132,9 +131,9 @@ async function selectClass(id) {
   if (!classes.some(c => c.id === id)) return;
   currentClassId = id;
   resetFilters(false);
-  renderClassBar();
   const cls = currentClass();
   document.documentElement.style.setProperty('--accent', cls?.color || '#2962ff');
+  setLogo(cls ? `${cls.name} Cards` : null);
   $('className').textContent = cls?.name || 'ClassCards';
   document.title = `${cls.name} · ClassCards`;
   $('classSub').textContent = cls ? `${layoutById(cls.layoutId)?.name || ''} layout · tap a card to flip` : '';

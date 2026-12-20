@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.1.0](https://github.com/coolguy1333/Cards/compare/v3.0.1...v3.1.0) (2026-12-20)
+
+
+### Features
+
+* add a class search box on the home page ([cac4348](https://github.com/coolguy1333/Cards/commit/cac4348450ae74424329ca8523f2383a1727127b))
+* add a search box for classes on the home page ([e3fdfe3](https://github.com/coolguy1333/Cards/commit/e3fdfe36b566da257eb0e8575148484d42133df2))
+* add an update_class connector tool ([6bba696](https://github.com/coolguy1333/Cards/commit/6bba696085294e1d3729915621fec0345c8c76f9))
+* add an update_class connector tool to rename or recolor a class ([5d3353a](https://github.com/coolguy1333/Cards/commit/5d3353aa0457072ba23925624338bc8ef8476c5d))
+
 ## [3.0.1](https://github.com/coolguy1333/Cards/compare/v3.0.0...v3.0.1) (2026-12-20)
 
 

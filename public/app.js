@@ -107,6 +107,37 @@ const FULL_NAMES = {
   APMACRO: 'AP Macroeconomics', APMICRO: 'AP Microeconomics',
   APCSA: 'AP Computer Science A', APCSP: 'AP Computer Science Principles',
 };
+// Subjects for the filter chips on the home page. "AP" is added automatically for names starting with AP.
+const SUBJECTS = {
+  APUSH: ['Social Studies'], APWH: ['Social Studies'], APGOV: ['Social Studies'], APHUG: ['Social Studies'],
+  APPSYCH: ['Social Studies'], APMACRO: ['Social Studies'], APMICRO: ['Social Studies'],
+  APLANG: ['English'], APLIT: ['English'],
+  APCALC: ['Math'], APPRECALC: ['Math'], APSTATS: ['Math'],
+  APBIO: ['Science'], APCHEM: ['Science'], APES: ['Science'], APPHYS1: ['Science'], APPHYS2: ['Science'],
+  APCSA: ['Computer Science'], APCSP: ['Computer Science'],
+  'BIOLOGY': ['Science'], 'CHEMISTRY': ['Science'], 'PHYSICS': ['Science'],
+  'ALGEBRA 1': ['Math'], 'GEOMETRY': ['Math'], 'ALGEBRA 2': ['Math'], 'PRECALCULUS': ['Math'],
+  'AMERICAN GOVERNMENT': ['Social Studies'], 'WORLD HISTORY': ['Social Studies'], 'US HISTORY': ['Social Studies'],
+  'MEDICAL TERMINOLOGY': ['Health Science'], 'SPANISH 1-2': ['Languages'], 'GERMAN 1': ['Languages'],
+  'ENGLISH 9-12': ['English'],
+};
+const subjectsOf = c => {
+  const key = c.name.toUpperCase();
+  const list = [...(SUBJECTS[key] || [])];
+  if (/^AP/i.test(c.name)) list.unshift('AP');
+  else list.unshift('Core');
+  return list;
+};
+let activeSubject = 'All';
+function renderSubjectChips() {
+  const bar = $('subjectChips');
+  const set = new Set();
+  classes.forEach(c => subjectsOf(c).forEach(x => set.add(x)));
+  const order = ['AP', 'Core', 'Math', 'Science', 'English', 'Social Studies', 'Languages', 'Computer Science', 'Health Science'];
+  const names = ['All', ...order.filter(x => set.has(x)), ...[...set].filter(x => !order.includes(x))];
+  if (!names.includes(activeSubject)) activeSubject = 'All';
+  bar.innerHTML = names.map(n => `<button type="button" class="subject-chip${n === activeSubject ? ' active' : ''}" data-s="${esc(n)}">${esc(n)}</button>`).join('');
+}
 // extra words people type that are not in the full name
 const ALIASES = { APUSH: 'AP US History APUSH', APGOV: 'AP Gov US Government Comparative', APLANG: 'AP Lang', APLIT: 'AP Lit',
   APCSA: 'AP Comp Sci A Java', APCSP: 'AP Comp Sci Principles', APBIO: 'AP Bio', APCHEM: 'AP Chem', APPSYCH: 'AP Psych',
@@ -125,7 +156,9 @@ function renderHome() {
   // classes with cards first, empty ones last
   const q = $('classSearch').value.trim().toLowerCase();
   const norm = t => t.toLowerCase().replace(/[^a-z0-9]/g, '');
-  const shown = q ? classes.filter(c => norm(searchText(c)).includes(norm(q)) || searchText(c).toLowerCase().includes(q)) : classes;
+  renderSubjectChips();
+  const inSubject = activeSubject === 'All' ? classes : classes.filter(c => subjectsOf(c).includes(activeSubject));
+  const shown = q ? inSubject.filter(c => norm(searchText(c)).includes(norm(q)) || searchText(c).toLowerCase().includes(q)) : inSubject;
   const sorted = [...shown].sort((a, b) => (b.cardCount > 0) - (a.cardCount > 0) || a.name.localeCompare(b.name));
   $('homeGrid').innerHTML = sorted.map(c => `
     <a class="class-tile${c.cardCount ? '' : ' empty'}" href="#/class/${c.id}" style="--c:${esc(c.color)}">
@@ -136,6 +169,12 @@ function renderHome() {
     </a>`).join('') || '<div class="no-results">No classes match.</div>';
 }
 $('classSearch').addEventListener('input', renderHome);
+$('subjectChips').addEventListener('click', e => {
+  const b = e.target.closest('.subject-chip');
+  if (!b) return;
+  activeSubject = b.dataset.s;
+  renderHome();
+});
 
 function route() {
   const m = /^#\/class\/(\d+)/.exec(location.hash);

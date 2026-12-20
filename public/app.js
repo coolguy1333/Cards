@@ -120,6 +120,9 @@ const SUBJECTS = {
   'AMERICAN GOVERNMENT': ['Social Studies'], 'WORLD HISTORY': ['Social Studies'], 'US HISTORY': ['Social Studies'],
   'MEDICAL TERMINOLOGY': ['Health Science'], 'SPANISH 1-2': ['Languages'], 'GERMAN 1': ['Languages'],
   'ENGLISH 9-12': ['English'],
+  'SPANISH 1-5': ['Languages'], 'GERMAN 1-5': ['Languages'],
+  'ASTRONOMY': ['Science'], 'GEOLOGY': ['Science'], 'METEOROLOGY': ['Science'], 'HUMAN ANATOMY': ['Science', 'Health Science'],
+  'SOCIOLOGY': ['Social Studies'], 'PSYCHOLOGY': ['Social Studies'], 'INTRO TO ECONOMICS': ['Social Studies'],
 };
 const subjectsOf = c => {
   const key = c.name.toUpperCase();

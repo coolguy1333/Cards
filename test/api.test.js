@@ -14,7 +14,7 @@ const rpc = (body, token = TOKEN) => fetch(t.url('/mcp'), {
 });
 
 test('sign-in is gone and the site cannot be changed from the web', async () => {
-  for (const p of ['/auth/google', '/auth/dev', '/api/me', '/api/export']) assert.equal((await fetch(t.url(p), { redirect: 'manual' })).status, p, p);
+  for (const p of ['/auth/google', '/auth/dev', '/api/me', '/api/export']) assert.equal((await fetch(t.url(p), { redirect: 'manual' })).status, 404, p);
   for (const [method, p] of [['POST', '/api/classes'], ['POST', '/api/layouts'], ['POST', '/api/classes/1/cards'], ['PUT', '/api/cards/1'], ['DELETE', '/api/cards/1']]) {
     const res = await fetch(t.url(p), { method, headers: { 'content-type': 'application/json' }, body: method === 'DELETE' ? undefined : '{}' });
     assert.equal(res.status, 404, `${method} ${p}`);

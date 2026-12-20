@@ -43,7 +43,15 @@ test('/mcp needs the token', async () => {
   assert.equal(ok.status, 200);
   const { result } = await ok.json();
   assert.deepEqual(result.tools.map(x => x.name).sort(),
-    ['add_cards', 'create_class', 'create_layout', 'delete_card', 'get_cards', 'list_classes', 'list_layouts', 'search_cards', 'update_card']);
+    ['add_cards', 'create_class', 'create_layout', 'delete_card', 'get_cards', 'list_classes', 'list_layouts', 'search_cards', 'update_card', 'update_class']);
+});
+
+test('update_class renames a class and recolors it', async () => {
+  const made = (await mcpCall(t, 'create_class', { name: 'Temp Class', layout: 2 })).data;
+  const { data } = await mcpCall(t, 'update_class', { class: made.id, name: 'TMP', color: '#112233' });
+  assert.deepEqual(data, { id: made.id, name: 'TMP', color: '#112233' });
+  const list = (await mcpCall(t, 'list_classes', {})).data;
+  assert.ok(list.some(c => c.id === made.id && c.name === 'TMP' && c.color === '#112233'));
 });
 
 test('MCP handshake', async () => {

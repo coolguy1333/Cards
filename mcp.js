@@ -105,6 +105,19 @@ const TOOLS = [
     },
   },
   {
+    name: 'update_class',
+    description: 'Rename a class and/or change its color (fields you leave out stay as they are).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        class: { type: ['string', 'integer'], description: 'Class id or name' },
+        name: { type: 'string' },
+        color: { type: 'string', description: 'Hex color like #2962ff' },
+      },
+      required: ['class'],
+    },
+  },
+  {
     name: 'add_cards',
     description: `Add cards to a class (up to ${MAX_CARDS_PER_CALL} per call). Each card is an object keyed by the class layout's field keys (see get_cards / list_layouts). ${FIELD_HELP} Cards that are exact duplicates of one already in the class are skipped.`,
     inputSchema: {
@@ -265,6 +278,15 @@ function createMcp({ db, token }) {
       const col = COLOR_RE.test(color || '') ? color.toLowerCase() : '#2962ff';
       const id = db.prepare('INSERT INTO classes (owner_id, name, color, layout_id) VALUES (NULL, ?, ?, ?)').run(nm, col, lay.id).lastInsertRowid;
       return { id: Number(id), name: nm, color: col, layout_id: lay.id, layout_fields: JSON.parse(lay.fields) };
+    },
+    update_class({ class: ref, name, color }) {
+      const cls = classOrThrow(ref);
+      const nm = name === undefined ? cls.name : str(name, 60);
+      if (!nm) throw new Error('Class name cannot be empty.');
+      const col = color === undefined ? cls.color : (COLOR_RE.test(color) ? color.toLowerCase() : null);
+      if (!col) throw new Error('color must be a hex color like #2962ff.');
+      db.prepare('UPDATE classes SET name = ?, color = ? WHERE id = ?').run(nm, col, cls.id);
+      return { id: cls.id, name: nm, color: col };
     },
     add_cards({ class: ref, cards }) {
       const cls = classOrThrow(ref);

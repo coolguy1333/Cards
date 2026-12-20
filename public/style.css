@@ -296,3 +296,8 @@
   .tile-full{ color:var(--gray); font-size:.82rem; font-weight:500; opacity:.85; margin-top:-2px; }
   .tile-meta{ color:var(--c); font-weight:700; font-size:.9rem; }
   .tile-layout{ color:var(--gray); font-size:.78rem; }
+
+  .subject-chips{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 16px; justify-content:center; }
+  .subject-chip{ font:inherit; font-size:.85rem; font-weight:700; padding:6px 14px; border-radius:999px; border:1px solid #ccc; background:var(--card-bg); color:var(--ink); cursor:pointer; }
+  .subject-chip:hover{ border-color:var(--blue); }
+  .subject-chip.active{ background:var(--blue); border-color:var(--blue); color:#fff; }

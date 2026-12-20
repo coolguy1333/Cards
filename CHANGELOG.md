@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.1](https://github.com/coolguy1333/Cards/compare/v3.0.0...v3.0.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* keep the colored Cards logo part with no space after the class name ([d522c09](https://github.com/coolguy1333/Cards/commit/d522c096b79e177f2b7ea7ea890c06515552ec5d))
+* keep the colored Cards part of the logo, no space after the class name ([f4bcdac](https://github.com/coolguy1333/Cards/commit/f4bcdac2cdfaf1f0c7374d8234794be6587a3900))
+
 ## [3.0.0](https://github.com/coolguy1333/Cards/compare/v2.2.3...v3.0.0) (2026-12-20)
 
 

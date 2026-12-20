@@ -97,6 +97,23 @@ function setLogo(name) {
 }
 
 // ---------- home ----------
+// Full names for abbreviated classes, shown (lighter) under the tile name and searchable.
+const FULL_NAMES = {
+  APUSH: 'AP United States History', APWH: 'AP World History', APGOV: 'AP U.S. & Comparative Government and Politics',
+  APHUG: 'AP Human Geography', APLANG: 'AP English Language and Composition', APLIT: 'AP English Literature and Composition',
+  APCALC: 'AP Calculus AB/BC', APPRECALC: 'AP Precalculus', APSTATS: 'AP Statistics',
+  APBIO: 'AP Biology', APCHEM: 'AP Chemistry', APES: 'AP Environmental Science',
+  APPHYS1: 'AP Physics 1', APPHYS2: 'AP Physics 2', APPSYCH: 'AP Psychology',
+  APMACRO: 'AP Macroeconomics', APMICRO: 'AP Microeconomics',
+  APCSA: 'AP Computer Science A', APCSP: 'AP Computer Science Principles',
+};
+// extra words people type that are not in the full name
+const ALIASES = { APUSH: 'AP US History APUSH', APGOV: 'AP Gov US Government Comparative', APLANG: 'AP Lang', APLIT: 'AP Lit',
+  APCSA: 'AP Comp Sci A Java', APCSP: 'AP Comp Sci Principles', APBIO: 'AP Bio', APCHEM: 'AP Chem', APPSYCH: 'AP Psych',
+  APMACRO: 'AP Macro Econ', APMICRO: 'AP Micro Econ', APSTATS: 'AP Stats', APES: 'AP Enviro APES', APHUG: 'AP Human Geo' };
+const searchText = c => `${c.name} ${fullName(c)} ${ALIASES[c.name.toUpperCase()] || ''}`;
+const fullName = c => FULL_NAMES[c.name.toUpperCase()] || '';
+
 function renderHome() {
   document.documentElement.style.removeProperty('--accent');
   document.title = 'ClassCards';
@@ -107,11 +124,13 @@ function renderHome() {
     : 'No classes yet.';
   // classes with cards first, empty ones last
   const q = $('classSearch').value.trim().toLowerCase();
-  const shown = q ? classes.filter(c => c.name.toLowerCase().replace(/[^a-z0-9]/g, '').includes(q.replace(/[^a-z0-9]/g, '')) || c.name.toLowerCase().includes(q)) : classes;
+  const norm = t => t.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const shown = q ? classes.filter(c => norm(searchText(c)).includes(norm(q)) || searchText(c).toLowerCase().includes(q)) : classes;
   const sorted = [...shown].sort((a, b) => (b.cardCount > 0) - (a.cardCount > 0) || a.name.localeCompare(b.name));
   $('homeGrid').innerHTML = sorted.map(c => `
     <a class="class-tile${c.cardCount ? '' : ' empty'}" href="#/class/${c.id}" style="--c:${esc(c.color)}">
       <span class="tile-name">${esc(c.name)}</span>
+      ${fullName(c) ? `<span class="tile-full">${esc(fullName(c))}</span>` : ''}
       <span class="tile-meta">${c.cardCount ? `${c.cardCount} ${c.cardCount === 1 ? 'card' : 'cards'}` : 'No cards yet'}</span>
       <span class="tile-layout">${esc(layoutById(c.layoutId)?.name || '')}</span>
     </a>`).join('') || '<div class="no-results">No classes match.</div>';

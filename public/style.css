@@ -293,5 +293,6 @@
   .class-tile:hover, .class-tile:focus-visible{ transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.12); }
   .class-tile.empty{ opacity:.6; }
   .tile-name{ font-weight:800; font-size:1.25rem; }
+  .tile-full{ color:var(--gray); font-size:.82rem; font-weight:500; opacity:.85; margin-top:-2px; }
   .tile-meta{ color:var(--c); font-weight:700; font-size:.9rem; }
   .tile-layout{ color:var(--gray); font-size:.78rem; }

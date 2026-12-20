@@ -9,12 +9,21 @@
 </head>
 <body>
 <header class="site-header">
-  <div class="logo">Class<span>Cards</span></div>
+  <a class="logo" href="#/" id="homeLink">Class<span>Cards</span></a>
+  <nav class="site-nav"><a href="#/">Home</a></nav>
 </header>
 
-<nav class="class-bar" id="classBar" aria-label="Classes"></nav>
-
 <main>
+<section id="home">
+  <div class="hero">
+    <h1>ClassCards</h1>
+    <div class="sub" id="homeSub">Pick a class to start studying.</div>
+  </div>
+  <div class="home-grid" id="homeGrid"></div>
+</section>
+
+<div id="classView" hidden>
+<nav class="class-bar" id="classBar" aria-label="Classes"></nav>
 <div class="hero">
   <h1 id="className">ClassCards</h1>
   <div class="sub" id="classSub">Tap a card to flip.</div>
@@ -35,6 +44,7 @@
 <div class="count" id="count"></div>
 <div id="root"></div>
 <div class="hint">Tap any card to flip it back.</div>
+</div>
 </main>
 <footer class="site-footer">ClassCards</footer>
 

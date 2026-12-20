@@ -39,20 +39,20 @@ test('old database: APUSH found by its row, slug added, no duplicates', () => {
   old.close();
 
   let db = loadDb();
-  const builtins = db.prepare('SELECT * FROM classes WHERE owner_id IS NULL').all();
-  assert.equal(builtins.length, 1);
-  assert.equal(builtins[0].id, 2);
-  assert.equal(builtins[0].slug, 'apush');
-  assert.equal(db.prepare('SELECT slug FROM classes WHERE id = 1').get().slug, null, "user's class untouched");
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM cards WHERE class_id = 2 AND owner_id IS NULL').get().n, 219);
-  assert.equal(db.prepare('SELECT fields FROM cards WHERE owner_id = 1').get().fields, '{"term":"mine"}');
+  // Everything an old account made is now shared content; nothing is lost or duplicated.
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM classes WHERE owner_id IS NOT NULL').get().n, 0);
+  assert.equal(db.prepare('SELECT slug FROM classes WHERE id = 2').get().slug, 'apush');
+  assert.equal(db.prepare('SELECT slug FROM classes WHERE id = 1').get().slug, null, "the old account's class is not the built-in one");
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM cards WHERE class_id = 2').get().n, 220);
+  assert.equal(db.prepare('SELECT owner_id FROM cards WHERE fields = ?').get('{"term":"mine"}').owner_id, null);
+  assert.ok(fs.existsSync(`${DB_PATH}.before-no-signin`), 'a copy of the old database is kept');
   assert.equal(db.prepare('SELECT session_version FROM users WHERE id = 1').get().session_version, 0);
 
   // Renaming the built-in class no longer makes the next start create a second APUSH class.
   db.prepare(`UPDATE classes SET name = 'US History' WHERE id = 2`).run();
   db.close();
   db = loadDb();
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM classes WHERE owner_id IS NULL').get().n, 1);
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM cards WHERE owner_id IS NULL').get().n, 219);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM classes').get().n, 2);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM cards').get().n, 220);
   db.close();
 });

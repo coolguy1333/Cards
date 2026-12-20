@@ -34,7 +34,7 @@ function startServer(env) {
   try {
     return spawnSync(process.execPath, ['-e', 'require("./server.js")'], {
       cwd: path.join(__dirname, '..'),
-      env: { ...process.env, DB_PATH: path.join(dir, 't.db'), SESSION_SECRET: '', ...env },
+      env: { ...process.env, DB_PATH: path.join(dir, 't.db'), MCP_TOKEN: '', ...env },
       encoding: 'utf8',
       timeout: 15000,
     });
@@ -43,14 +43,14 @@ function startServer(env) {
   }
 }
 
-test('refuses to start in production without SESSION_SECRET', () => {
+test('a missing MCP_TOKEN only warns: the connector is off', () => {
   const r = startServer({ NODE_ENV: 'production' });
-  assert.notEqual(r.status, 0);
-  assert.match(r.stderr, /SESSION_SECRET is not set/);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stderr, /MCP_TOKEN not set/);
 });
 
-test('outside production a missing SESSION_SECRET only warns', () => {
-  const r = startServer({ NODE_ENV: 'development' });
-  assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stderr, /SESSION_SECRET not set/);
+test('a short MCP_TOKEN is refused', () => {
+  const r = startServer({ MCP_TOKEN: 'short' });
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /MCP_TOKEN is too short/);
 });

@@ -5,7 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3 make g+
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
-COPY server.js db.js ./
+COPY server.js db.js mcp.js ./
 COPY public ./public
 COPY seed ./seed
 

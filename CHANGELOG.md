@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.3.0](https://github.com/coolguy1333/Cards/compare/v3.2.0...v3.3.0) (2026-12-20)
+
+
+### Features
+
+* add subject filter chips (AP, Core, Math, Science...) to the class home page ([863355f](https://github.com/coolguy1333/Cards/commit/863355f4930e3869dac5579ea2ab8901be74a55b))
+* add subject filter chips on the class home page ([79d27e9](https://github.com/coolguy1333/Cards/commit/79d27e97b953bf163d0dd4a6bd0d0f35ad1d2076))
+
+
+### Bug Fixes
+
+* put the newer classes under their subject filters ([7bcf31a](https://github.com/coolguy1333/Cards/commit/7bcf31a3bec709721f7a90fefd6afdcde582d4f0))
+* put the newer classes under their subjects ([73d10e3](https://github.com/coolguy1333/Cards/commit/73d10e39eb62cd0b4b804b5f4cfd6a677b05d734))
+
 ## [3.2.0](https://github.com/coolguy1333/Cards/compare/v3.1.0...v3.2.0) (2026-12-20)
 
 

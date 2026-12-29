@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.3.1](https://github.com/coolguy1333/Cards/compare/v3.3.0...v3.3.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* update semver to a patched version ([dcbcee4](https://github.com/coolguy1333/Cards/commit/dcbcee455e79324cde67ec87bc92b63a8eea59e6))
+* update semver to a patched version (npm audit fix) ([8c8483d](https://github.com/coolguy1333/Cards/commit/8c8483d0d623dccd3822fe0a876860905ea3e034))
+
 ## [3.3.0](https://github.com/coolguy1333/Cards/compare/v3.2.0...v3.3.0) (2026-12-20)
 
 
